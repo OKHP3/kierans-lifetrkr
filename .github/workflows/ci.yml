@@ -59,3 +59,28 @@ jobs:
 
       - name: Validate release identity and build artifact
         run: npm run release:check
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.6'
+
+      - name: Date, scope, and account regression tests
+        run: |
+          npm run test:date
+          npm run test:scope
+          npm run test:account-isolation
+          npm run test:settings-timezone
+          npm run test:evening-wrap-up
+
+      - name: Browser regression journeys
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome
+        run: |
+          npm run dev > /tmp/dev.log 2>&1 &
+          timeout 60 bash -c 'until curl -sf http://127.0.0.1:5000 >/dev/null; do sleep 1; done'
+          npm run test:rituals-browser
+          npm run test:habits-browser
+          npm run test:calendar-browser
+          npm run test:storage-warning-browser
+          npm run test:evening-wrap-up-browser

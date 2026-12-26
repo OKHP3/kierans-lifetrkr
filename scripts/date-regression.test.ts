@@ -193,3 +193,12 @@ test('evening wrap-up availability follows the configured local hour', () => {
   assert.equal(getLocalHour('Asia/Tokyo', tokyoMorning), 18)
   assert.equal(isEveningWrapUpAvailable('Asia/Tokyo', tokyoMorning), true)
 })
+test('a blank or too-early end date never hides a recurring record', () => {
+  const blank = rule('daily', '2026-08-24', { end: { mode: 'onDate', date: '' } })
+  assert.equal(recurrenceOccursOnDate(blank, '2026-08-24'), true)
+  assert.equal(recurrenceOccursOnDate(blank, '2026-12-01'), true)
+
+  const early = rule('daily', '2026-08-24', { end: { mode: 'onDate', date: '2026-08-01' } })
+  assert.equal(recurrenceOccursOnDate(early, '2026-08-24'), true)
+  assert.equal(recurrenceOccursOnDate(early, '2026-08-25'), false)
+})

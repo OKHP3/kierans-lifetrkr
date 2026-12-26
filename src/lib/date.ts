@@ -252,7 +252,10 @@ const DAY_NUMBERS: Record<string, number> = {
 export function recurrenceOccursOnDate(rule: RecurrenceRule | undefined, date: string): boolean {
   if (!rule || rule.frequency === 'none' || !rule.startDate || date < rule.startDate) return false
   if (rule.exceptions?.includes(date)) return false
-  if (rule.end.mode === 'onDate' && date > rule.end.date) return false
+  // A blank end date means no end yet. An end before the start still keeps the
+  // first day, so the record stays visible and can be edited or deleted.
+  if (rule.end.mode === 'onDate' && rule.end.date
+    && date > rule.end.date && date !== rule.startDate) return false
 
   const interval = normalizeRecurrenceInterval(rule.interval)
   const days = calendarDayDifference(rule.startDate, date)
