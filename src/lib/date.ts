@@ -233,6 +233,14 @@ export function addCalendarDays(date: string, days: number): string {
   return `${result.getUTCFullYear()}-${String(result.getUTCMonth() + 1).padStart(2, '0')}-${String(result.getUTCDate()).padStart(2, '0')}`
 }
 
+/**
+ * Google Tasks records only a due date, sent as midnight UTC. Converting it to
+ * a local timezone would move it to the previous day west of Greenwich.
+ */
+export function getTaskDueDate(due: string): string {
+  return due.slice(0, 10)
+}
+
 /** Extract a configured-local calendar date from a date-only or timestamp value. */
 export function getCalendarDate(isoString: string, timezone = DEFAULT_TIMEZONE): string {
   if (!isoString.includes('T') || !hasExplicitTimezone(isoString)) return isoString.slice(0, 10)

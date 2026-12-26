@@ -1,4 +1,4 @@
-import { useState, useMemo, useCallback, useRef, useEffect } from 'react'
+import { useState, useMemo, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useApp, genId } from '../context/AppContext'
 import {
@@ -14,8 +14,7 @@ import {
 } from '../lib/date'
 import { getMoonPhaseEmoji, getDailyCard, getDailyWisdom, getCosmicEventsForDateRange } from '../lib/cosmic'
 import { getMercuryStatus, shouldShowMercuryBanner } from '../lib/celestial'
-import { useGoogleAuth } from '../hooks/useGoogleAuth'
-import { fetchCalendarEvents } from '../lib/googleCalendar'
+import { useGoogleCalendar } from '../hooks/useGoogleCalendar'
 import FilterBar from '../components/FilterBar'
 import CategoryPicker from '../components/CategoryPicker'
 import TagInput from '../components/TagInput'
@@ -173,34 +172,7 @@ export default function Calendar() {
   const googleEventsCount = state.settings.showGoogleCalendar
     ? state.calendarEvents.filter(e => e.source === 'google').length
     : 0
-  const { isConnected, getToken } = useGoogleAuth()
-  const [syncing, setSyncing] = useState(false)
-  const [syncError, setSyncError] = useState<string | null>(null)
-
-  const handleSync = useCallback(async () => {
-    if (!isConnected || !state.settings.showGoogleCalendar || syncing) return
-    setSyncing(true)
-    setSyncError(null)
-    try {
-      const token = await getToken()
-      const events = await fetchCalendarEvents(token, state.settings.calendarDaysAhead ?? 14, state.settings.timezone)
-      dispatch({ type: 'SET_CALENDAR_EVENTS', payload: events })
-      dispatch({ type: 'SET_LAST_SYNC', payload: new Date().toISOString() })
-    } catch {
-      setSyncError('Sync failed — tap to retry')
-    } finally {
-      setSyncing(false)
-    }
-  }, [isConnected, syncing, getToken, state.settings.calendarDaysAhead, state.settings.showGoogleCalendar, state.settings.timezone, dispatch])
-
-  // Auto-sync when Google connects
-  const prevConnected = useRef(false)
-  useEffect(() => {
-    if (isConnected && !prevConnected.current) {
-      handleSync()
-    }
-    prevConnected.current = isConnected
-  }, [isConnected, handleSync])
+  const { isConnected, syncing, syncError, sync: handleSync } = useGoogleCalendar()
 
   // ─── Filter predicate ────────────────────────────────────────────────────────
   function passesFilters(event: CalendarEvent, dayDateStr: string): boolean {
