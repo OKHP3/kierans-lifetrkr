@@ -9,7 +9,9 @@ async function main() {
   const { page } = runtime
 
   try {
-    await page.navigate(`${baseUrl}/#/habits`)
+    // Seed from a same-origin file so no running app can save its own empty
+    // state over the test data before the Habits page loads.
+    await page.navigate(`${baseUrl}/manifest.json`)
     await page.waitFor(
       `location.origin === ${JSON.stringify(new URL(baseUrl).origin)}`,
       'Habit app origin',
@@ -36,7 +38,7 @@ async function main() {
         },
       }]))
     })()`)
-    await page.reload()
+    await page.navigate(`${baseUrl}/#/habits`)
     await page.waitFor(
       `document.querySelector('h1')?.textContent?.trim() === 'Habits'
         && document.body.innerText.includes('Browser habit')`,

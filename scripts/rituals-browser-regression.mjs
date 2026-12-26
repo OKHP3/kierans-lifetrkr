@@ -461,7 +461,9 @@ async function main() {
   const runtime = await startBrowser()
   const { page } = runtime
   try {
-    await page.navigate(`${baseUrl}/#/rituals`)
+    // Seed from a same-origin file so the starting app can't save its own empty
+    // state over the test data.
+    await page.navigate(`${baseUrl}/manifest.json`)
 
     const configured = await page.evaluate(`(() => {
       const parts = new Intl.DateTimeFormat('en-US', {
@@ -524,7 +526,7 @@ async function main() {
         completedItemIds: ['historic-item'],
       }]))
     })()`)
-    await page.reload()
+    await page.navigate(`${baseUrl}/#/rituals`)
     await page.waitFor(
       `document.querySelector('h1')?.textContent?.trim() === 'Rituals'`,
       'Rituals page',
