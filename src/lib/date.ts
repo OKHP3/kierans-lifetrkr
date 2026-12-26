@@ -233,6 +233,14 @@ export function addCalendarDays(date: string, days: number): string {
   return `${result.getUTCFullYear()}-${String(result.getUTCMonth() + 1).padStart(2, '0')}-${String(result.getUTCDate()).padStart(2, '0')}`
 }
 
+/**
+ * Google Tasks records only a due date, sent as midnight UTC. Converting it to
+ * a local timezone would move it to the previous day west of Greenwich.
+ */
+export function getTaskDueDate(due: string): string {
+  return due.slice(0, 10)
+}
+
 /** Extract a configured-local calendar date from a date-only or timestamp value. */
 export function getCalendarDate(isoString: string, timezone = DEFAULT_TIMEZONE): string {
   if (!isoString.includes('T') || !hasExplicitTimezone(isoString)) return isoString.slice(0, 10)
@@ -252,7 +260,10 @@ const DAY_NUMBERS: Record<string, number> = {
 export function recurrenceOccursOnDate(rule: RecurrenceRule | undefined, date: string): boolean {
   if (!rule || rule.frequency === 'none' || !rule.startDate || date < rule.startDate) return false
   if (rule.exceptions?.includes(date)) return false
-  if (rule.end.mode === 'onDate' && date > rule.end.date) return false
+  // A blank end date means no end yet. An end before the start still keeps the
+  // first day, so the record stays visible and can be edited or deleted.
+  if (rule.end.mode === 'onDate' && rule.end.date
+    && date > rule.end.date && date !== rule.startDate) return false
 
   const interval = normalizeRecurrenceInterval(rule.interval)
   const days = calendarDayDifference(rule.startDate, date)

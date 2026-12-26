@@ -4,6 +4,7 @@ import { useApp } from '../context/AppContext'
 import CheckCircle from '../components/CheckCircle'
 import { OracleCard } from '../components/OracleCard'
 import { useOracle } from '../hooks/useOracle'
+import { useGoogleCalendar } from '../hooks/useGoogleCalendar'
 import { getMoonPhase, getAstroSeason, getMercuryStatus, shouldShowMercuryBanner } from '../lib/celestial'
 import { getCalendarDate, getTodayISO, getDayOfWeek, getGreeting, getSeasonalBadge, getDailyQuote, formatDateLabel, formatEventTime, formatEventDate } from '../lib/date'
 import catAccent from '../assets/images/cat-accent.png'
@@ -21,6 +22,7 @@ export default function Home() {
   const [easterCount, setEasterCount] = useState(0)
   const [showEaster, setShowEaster] = useState(false)
   const { oracle, isLoadingOracle, regenerate } = useOracle()
+  useGoogleCalendar()
 
   const today = getTodayISO(state.settings.timezone)
   const dayOfWeek = getDayOfWeek(state.settings.timezone)
@@ -48,6 +50,7 @@ export default function Home() {
   ).length
 
   const upcomingEvents = state.calendarEvents
+    .filter(e => e.source !== 'google' || state.settings.showGoogleCalendar)
     .filter(e => getCalendarDate(e.start, state.settings.timezone) >= today)
     .sort((a, b) => a.start.localeCompare(b.start))
     .slice(0, 3)

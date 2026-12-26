@@ -7,6 +7,7 @@ import {
   getCalendarDate,
   getDayOfWeek,
   getDayOfWeekForDate,
+  getTaskDueDate,
   getTodayISO,
   getUpcomingRoutineSchedule,
   normalizeRecurrenceInterval,
@@ -192,4 +193,17 @@ test('evening wrap-up availability follows the configured local hour', () => {
   const tokyoMorning = new Date('2026-09-03T09:00:00Z')
   assert.equal(getLocalHour('Asia/Tokyo', tokyoMorning), 18)
   assert.equal(isEveningWrapUpAvailable('Asia/Tokyo', tokyoMorning), true)
+})
+test('a blank or too-early end date never hides a recurring record', () => {
+  const blank = rule('daily', '2026-08-24', { end: { mode: 'onDate', date: '' } })
+  assert.equal(recurrenceOccursOnDate(blank, '2026-08-24'), true)
+  assert.equal(recurrenceOccursOnDate(blank, '2026-12-01'), true)
+
+  const early = rule('daily', '2026-08-24', { end: { mode: 'onDate', date: '2026-08-01' } })
+  assert.equal(recurrenceOccursOnDate(early, '2026-08-24'), true)
+  assert.equal(recurrenceOccursOnDate(early, '2026-08-25'), false)
+})
+
+test('a Google Tasks due date keeps its calendar day in any timezone', () => {
+  assert.equal(getTaskDueDate('2026-09-03T00:00:00.000Z'), '2026-09-03')
 })

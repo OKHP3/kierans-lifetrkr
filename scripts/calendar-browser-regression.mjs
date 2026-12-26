@@ -162,10 +162,13 @@ async function main() {
     await page.clickButton('Add event')
     await assertSavedRule(page, { mode: 'never' })
 
+    // Relative to today so the event is still visible after reload on any date.
+    const endDate = new Date(Date.parse(`${today}T00:00:00Z`) + 30 * 86_400_000)
+      .toISOString().slice(0, 10)
     await chooseEndMode(page, 'Ends on a date')
-    await setControlValue(page, 'input[aria-label="Recurrence end date"]', '2026-10-31')
+    await setControlValue(page, 'input[aria-label="Recurrence end date"]', endDate)
     await page.clickButton('Update event')
-    await assertSavedRule(page, { mode: 'onDate', date: '2026-10-31' })
+    await assertSavedRule(page, { mode: 'onDate', date: endDate })
 
     await chooseEndMode(page, 'Ends after a number of times')
     await setControlValue(page, 'input[aria-label="Number of repetitions"]', '7')
