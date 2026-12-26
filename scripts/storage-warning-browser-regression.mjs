@@ -54,7 +54,9 @@ async function checkVisibleFailureAndRecovery() {
   const runtime = await startBrowser()
   const { page } = runtime
   try {
-    await page.navigate(`${baseUrl}/#/settings`)
+    // Seed from a same-origin file so the starting app can't save its own empty
+    // state over the test data.
+    await page.navigate(`${baseUrl}/manifest.json`)
     await page.evaluate(`(() => {
       localStorage.clear()
       localStorage.setItem('lifetrkr:welcomed', 'true')
@@ -63,7 +65,7 @@ async function checkVisibleFailureAndRecovery() {
         googleConnected: false
       }))
     })()`)
-    await page.reload()
+    await page.navigate(`${baseUrl}/#/settings`)
     await page.waitFor(
       `document.querySelector('#timezone-select')?.value === 'UTC'`,
       'seeded disposable settings',

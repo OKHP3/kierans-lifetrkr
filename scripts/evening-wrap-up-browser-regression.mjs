@@ -115,9 +115,11 @@ async function main() {
       mobile: true,
     })
     await setBrowserTime(page, beforeThreshold)
-    await page.navigate(`${baseUrl}/#/today`)
+    // Seed from a same-origin file so the starting app can't save its own empty
+    // state over the test data.
+    await page.navigate(`${baseUrl}/manifest.json`)
     await seedState(page, { incomplete: false })
-    await page.reload()
+    await page.navigate(`${baseUrl}/#/today`)
     await page.waitFor("document.querySelector('h1')?.textContent?.trim() === 'Today'", 'Today page')
     assert.equal(
       await page.evaluate("document.body.innerText.includes('Open review')"),
@@ -136,9 +138,11 @@ async function main() {
         mobile: true,
       })
       await setBrowserTime(thresholdPage, atThreshold)
-      await thresholdPage.navigate(`${baseUrl}/#/today`)
+      // Seed from a same-origin file so the starting app can't save its own empty
+      // state over the test data.
+      await thresholdPage.navigate(`${baseUrl}/manifest.json`)
       await seedState(thresholdPage, { incomplete: false })
-      await thresholdPage.reload()
+      await thresholdPage.navigate(`${baseUrl}/#/today`)
       await thresholdPage.waitFor("document.body.innerText.includes('Open review')", '6 PM trigger')
       results.push({ check: 'at-local-6pm-trigger', outcome: 'pass' })
 

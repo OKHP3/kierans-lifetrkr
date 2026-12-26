@@ -123,7 +123,9 @@ async function main() {
   const runtime = await startBrowser()
   const { page } = runtime
   try {
-    await page.navigate(`${baseUrl}/#/calendar`)
+    // Seed from a same-origin file so the starting app can't save its own empty
+    // state over the test data.
+    await page.navigate(`${baseUrl}/manifest.json`)
     const today = await page.evaluate(`(() => {
       const parts = new Intl.DateTimeFormat('en-CA', {
         timeZone: 'UTC', year: 'numeric', month: '2-digit', day: '2-digit',
@@ -149,7 +151,7 @@ async function main() {
         source: 'google',
       }]))
     })()`)
-    await page.reload()
+    await page.navigate(`${baseUrl}/#/calendar`)
     await page.waitFor(
       'document.querySelector("h1")?.textContent?.trim() === "Calendar"',
       'Calendar page',
