@@ -10,7 +10,7 @@
 ## Session 1 — June 21, 2026 (Father's Day · Summer Solstice)
 
 **Session type:** Initial build (human-directed)
-**Participants:** Jamie Hill + Kieran (Rylee Ann Hill)
+**Participants:** Jamie Hill + Kieran
 **Version shipped:** v0.1.0
 **APP_VERSION in constants.ts:** `v0.1.0`
 

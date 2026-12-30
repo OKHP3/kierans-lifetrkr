@@ -45,7 +45,7 @@
 
 ## 2. Origin
 
-Started on Father's Day, June 21, 2026 — the Summer Solstice — as a father-daughter build session between Jamie Hill (OverKill Hill P³) and his daughter Kieran (Rylee Ann Hill, 21, Denton TX). The goal: teach by doing, ship something real, hand it over when it's done.
+Started on Father's Day, June 21, 2026 — the Summer Solstice — as a father-daughter build session between Jamie Hill (OverKill Hill P³) and his daughter Kieran. The goal: teach by doing, ship something real, hand it over when it's done.
 
 Kieran is the fourth generation of the Hill family operating system:  
 Ralph v0.0 → Vyrle v1.0 → Jamie v2.0 → Kieran v3.0
@@ -1636,7 +1636,7 @@ The app's first launch was June 21, 2026 — the Summer Solstice. The seasonal b
 ## 24. Governance and Ownership
 
 **Current owner:** Jamie Hill (development steward)  
-**Intended owner:** Kieran Hill  
+**Intended owner:** Kieran  
 **Transfer plan:** See `docs/HANDOFF.md`  
 **Brand integrity:** No OKHP3 branding in the app UI. Origin story surfaces subtly (About section, easter egg) but doesn't dominate.  
 **Repository:** Public, MIT license. Freely forkable.  
