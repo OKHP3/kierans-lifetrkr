@@ -59,14 +59,14 @@ export default function Origin() {
             enterprise patterns. No vanity features. Just: what would help you live better?
           </p>
           <p>
-            On the longest day of 2026 — Father's Day, the Summer Solstice — Jamie and Kieran (Rylee)
-            Hill spent hours in that conversation. Bouncing ideas between Claude threads and ChatGPT
+            On the longest day of 2026 — Father's Day, the Summer Solstice — Jamie and Kieran
+            spent hours in that conversation. Bouncing ideas between Claude threads and ChatGPT
             sessions, scribbling on a Notion page, working out what a personal life OS should actually
             feel like for a real person in their real life.
           </p>
           <p>
             Jamie is the third Hill. The name carries weight — a lineage, a responsibility to pass
-            something forward. Kieran (Rylee) is the reason this app exists in the form it does. The aesthetic,
+            something forward. Kieran is the reason this app exists in the form it does. The aesthetic,
             the warmth, the fact that it doesn't feel like productivity software — that's Kieran.
           </p>
         </Section>
@@ -138,7 +138,7 @@ export default function Origin() {
 
         <Section title="Pay It Forward">
           <p>
-            The name "the fourth hill" is a reminder. Jamie was the third. Kieran (Rylee) will be the
+            The name "the fourth hill" is a reminder. Jamie was the third. Kieran will be the
             fourth. The point was never to hoard knowledge — it was to build something and hand
             it on. The skills, the code, the aesthetic decisions — all open, all documented,
             all yours to fork.
@@ -162,7 +162,7 @@ export default function Origin() {
             OverKill Hill P³™
           </div>
           <div style={{ fontFamily: 'Space Mono, monospace', fontSize: 10, color: 'var(--text-ghost)', letterSpacing: '0.08em' }}>
-            Envisioned by Kieran (Rylee) built by OverKill Hill P³™ · Summer Solstice 2026
+            Envisioned by Kieran, built by OverKill Hill P³™ · Summer Solstice 2026
           </div>
           <div style={{ display: 'flex', gap: 16, marginTop: 12, flexWrap: 'wrap' }}>
             {[

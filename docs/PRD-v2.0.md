@@ -93,7 +93,7 @@ The user's Google identity IS their account.
 
 ## 4. Target Users
 
-**Primary (named):** Kieran Hill, 21, Denton TX. Needs a calm personal OS for daily routines,
+**Primary (named):** Kieran. Needs a calm personal OS for daily routines,
 habits, and task management. Uses Google Calendar. Spiritual/intentional aesthetic.
 
 **Secondary (general public):** Anyone who wants a focused personal life dashboard that

@@ -16,7 +16,7 @@ The August 26 request compared the repository's original vision and purpose
 with the OverKill Hill Projects site and requested a plan for undelivered
 in-scope elements. The owner then requested a long-form Replit multi-task PRD,
 a deployed-versus-GitHub comparison of two reference pages, and a similar
-LifeTrkr page linking to the Kieran/Rylee manifesto passage. Later requests
+LifeTrkr page linking to the Kieran manifesto passage. Later requests
 added consideration of three private Notion sources, updating stale Notion
 records, and pushing saved local files to origin `main`.
 

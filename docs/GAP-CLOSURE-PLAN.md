@@ -21,7 +21,7 @@ finding was subsequently addressed with a deliberately separate public
 project page: [overkillhill.com/projects/kierans-lifetrkr/](https://overkillhill.com/projects/kierans-lifetrkr/).
 The page returns HTTP 200 and follows the site's existing project-page pattern.
 It links to the GitHub Pages app and source repository, and deep-links to the
-Manifesto section that identifies Rylee Hill as Kieran. The initial page was a
+Manifesto section that names Kieran as the next generation. The initial page was a
 link-out; the live page reviewed October 27 includes a sandboxed app iframe and
 an external-app disclosure. On October 27 the owner approved retaining the
 iframe with that disclosure. An iframe's presence alone does not establish that

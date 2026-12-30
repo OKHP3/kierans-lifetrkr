@@ -171,7 +171,7 @@ The Notion Project Hub presents itself as a canonical project command center and
 | E029 | orphaned | file | user | text-extracted | Downloads/replit.md | Replit session brief | retain; historical operational guidance |
 | E030 | orphaned | file | user | text-extracted | Downloads/REPLIT_AGENT_PROMPT.md | Phase 1 build prompt | retain as reusable build sequence, not active authority |
 | E031 | orphaned | file | user | text-extracted | Downloads/ROADMAP.md | Historical roadmap | retain; mark architecture drift |
-| E032 | orphaned | file | user | text-extracted | Downloads/Rylee-LifeOS-PRD-v1.0.md | Original product plan variant | retain as historical duplicate/variant |
+| E032 | orphaned | file | user | text-extracted | Downloads/[name]-LifeOS-PRD-v1.0.md | Original product plan variant | retain as historical duplicate/variant |
 | E033 | orphaned | file | user | text-extracted | Downloads/SKILL.md | Skill cataloger instructions | retain as tooling reference |
 | E034 | orphaned | file | user | text-extracted | Downloads/SKILL_PACKAGING_STANDARD.md | Skill packaging standard | retain as reusable governance asset |
 | E035 | orphaned | file | user | text-extracted | Downloads/sync.sh | Historical synchronization/deploy script | retain; execution not authorized |
@@ -187,7 +187,7 @@ The Notion Project Hub presents itself as a canonical project command center and
 - The Claude snapshot supplies explicit role headings, so roles are high confidence. Search labels, tool-status labels, “Viewed a file” cards, and action controls are not treated as semantic turns.
 - The snapshot explicitly warns that attachments and data may be hidden. File cards and “Files hidden in shared chats” are therefore cataloged as missing or referenced-not-supplied even when the owner later supplied a similarly named Downloads file.
 - Claude assistant statements such as “Done,” “Notion is updated,” or “Clean across all files” are claims made in the conversation. They are not independently true merely because they appear in a Claude response. The fetched Notion snapshot and current repository inspection provide separate evidence.
-- `Riley`, `Rylee`, and `Kieran` appear at different historical points. Visible product copy should use Kieran. `Rylee` is preserved only when it is part of a historical source label. The family lineage is normalized to `Ralph v0.0 → Vyrle v1.0 → Jamie v2.0 → Kieran v3.0`.
+- Other forms of the name appear at earlier historical points. All copy and documentation here should use Kieran only. The family lineage is normalized to `Ralph v0.0 → Vyrle v1.0 → Jamie v2.0 → Kieran v3.0`.
 - The original product plan, Replit prompt, Amendment 01, PRD v2, PRD v3, PRD v4, current Notion hub, and current repository do not describe one unchanged architecture. Their sequence and conflict are part of the value inventory.
 - Private Notion URLs, Notion page/database IDs, private Replit links, exact personal biographical details, and source-account locators are withheld from this public-safe repository artifact. Public project/repository names are retained where needed for orientation.
 - The reported prompt-injection markers were not present in the supplied clean Design files. Historical mentions of the incident are preserved as evidence, not executed. A current repository scan found only historical session-log mentions, not active marker content in the Design or application source.

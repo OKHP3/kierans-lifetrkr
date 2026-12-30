@@ -92,7 +92,7 @@ This extract is a reviewed distillation, not a lossless transcript or a complete
 - E004–E006 prove that image-generation events were visible in the source capture, but no image pixels, dimensions, filenames, alt text, or downloadable assets were supplied. Their visual quality, variation, and exact content cannot be independently assessed.
 - The source URLs prove that references were supplied, not that the linked pages were read or that their content was faithfully represented in the original response. The private Notion locator is intentionally redacted in the repository artifact.
 - The project URL and one conversation URL were supplied by the owner, but no project-wide inventory, export, mapping nodes, branch list, or raw archive was provided. This is not a lossless ChatGPT Project migration.
-- The source uses both “Kieran's” and “Kieran's (Rylee)” without explaining the naming relationship. Preserve the wording as source context; do not infer identity or ownership beyond the app/project title.
+- The source uses more than one form of the name in the title. Use “Kieran's” only, and do not infer identity or ownership beyond the app/project title.
 
 ## Value inventory
 
