@@ -73,3 +73,7 @@ replit.nix
 .cache/
 coverage/
 .nyc_output/
+
+# Skills copied in from OKHP3/skillz for local use
+/.agents/skills/*
+!/.agents/skills/README.md

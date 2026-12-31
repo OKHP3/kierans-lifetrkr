@@ -31,11 +31,9 @@ git ls-tree -r --name-only HEAD | head -60
 
 hdr "Key files: committed on main?"
 for f in AGENTS.md replit.md scripts/sync.sh \
-         .agents/skills/okhp3-celestial-data/SKILL.md \
-         .agents/skills/okhp3-daily-oracle/SKILL.md \
-         .agents/skills/okhp3-google-gis-client-auth/SKILL.md \
-         .agents/skills/okhp3-vite-github-pages/SKILL.md \
-         .agents/skills/okhp3-cloudflare-worker-api-proxy/SKILL.md \
+         .agents/skills/README.md \
+         skills/okhp3-celestial-data/SKILL.md \
+         skills/okhp3-daily-oracle/SKILL.md \
          src/App.tsx src/constants.ts docs/PRD-v4.0.md; do
   if git cat-file -e "HEAD:$f" 2>/dev/null; then
     ok "committed: $f"
