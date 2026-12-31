@@ -24,7 +24,7 @@ Existing Dependabot was already weekly; this extends it without adding a competi
 | npm | Weekly stable lookup | Paired runtime/package-manager migration and clean install; bundled npm is not npm latest |
 | Bun | Weekly stable lookup, host version commands | Reviewed runner installation, all five TS suites, future explicit pin/CI wiring |
 | Python | Weekly stable lookup, tracked support-file list | Owner/Replit runtime upgrade and script/test checks; no pip dependencies today |
-| Private support packages | Every audit scans seven manifests | New external dependencies fail coverage until own lockfile and Dependabot directory are added |
+| Private support packages | Every audit scans any that exist (none since the copied skills left in December 2026) | New external dependencies fail coverage until own lockfile and Dependabot directory are added |
 | Replit modules/Nix channel | Config selections in weekly report | Verify available platform versions, reviewed module change, fresh shell validation |
 | Git/Bash/OS/Chromium/CLI tools | Monthly host inventory/vendor notices | Host package-manager updates followed by maintenance/browser tests |
 | Language targets/formats/web standards | Monthly compatibility review | Deliberate source/config changes based on supported browsers |

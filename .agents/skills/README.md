@@ -15,7 +15,7 @@ cp -R /tmp/skillz/universal/okhp3-repository-organizer .agents/skills/
 
 Git ignores everything in this folder except this file, so working copies stay local. Delete a copy when the task is done. Send improvements to skillz, not here.
 
-The setup prompts in `.agents/prompts/` look for their skills in this folder. Copy in the ones they name first.
+The setup prompts in `.agents/prompts/` look for their skills in this folder. Copy in the ones they name first. Skip their `okhp3-skill-cataloger` step, because this folder no longer has a catalog to refresh.
 
 ## Skills that started here
 
@@ -28,5 +28,5 @@ The setup prompts in `.agents/prompts/` look for their skills in this folder. Co
 | `okhp3-future-state-strategy` | `process-capture/okhp3-future-state-change-strategy` |
 | `okhp3-handoff-packaging` | `process-capture/okhp3-publication-handoff-packaging` |
 | `okhp3-process-gap-analysis` | `process-capture/okhp3-process-gap-exception-analysis` |
-| `okhp3-process-capture` | Split across the `process-capture/` family |
+| `okhp3-process-capture` | `process-capture/okhp3-recurring-task-capture` |
 | `okhp3-repl-repo-janitor`, `okhp3-replit-repl-janitor` | `replit/okhp3-replit-repository-janitor` |
