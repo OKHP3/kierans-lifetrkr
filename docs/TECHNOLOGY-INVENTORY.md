@@ -2,6 +2,8 @@
 
 Audit: **September 18, 2026, America/Chicago** (some retrieval timestamps are September 19 UTC). App version: **0.1.10**. Audited Windows and live GitHub/main source: **38554e511aae5df62d11e85f8e703ed6ec4d2ee2**. The working tree was initially clean. This replaces the July inventory and September 16 correction with source-backed evidence.
 
+Update, December 31, 2026: the skill copies under `.agents/skills/` were retired in favor of [OKHP3/skillz](https://github.com/OKHP3/skillz). The 21 Python files and seven support packages counted below went with them. The two skills in `skills/` use Node only.
+
 Question: which technologies are actually used, what versions are selected, what stable releases exist, and how should updates reach the solution? **Confirmed** means observed in source, a version command, or an official release source. **Unknown** means not verified. Available upgrades are **proposals** until validated.
 
 ## Direct application and build dependencies

@@ -98,8 +98,14 @@ src/
 public/                   Manifest, icons, and social assets
 docs/                     PRDs, architecture, design, roadmap, handoffs, history
 scripts/                  Maintenance and deployment-verification scripts
+skills/                   Two skills written here; current versions are in
+                          OKHP3/skillz under lifetrkr/
+.agents/skills/           README only; copy skills in from OKHP3/skillz
 .github/workflows/        CI and GitHub Pages deployment
 ~~~
+
+OKHP3/skillz is the one skills source for every agent. .agents/skills/README.md
+explains how to copy a skill in for local use. Do not commit skill copies there.
 
 There are no nested AGENTS.md, CLAUDE.md, or CONTRIBUTING.md files in this
 repository. CLAUDE.md is a one-line @AGENTS.md pointer and remains compatible
